@@ -11,7 +11,12 @@ describe('ReservationList with a selected day that has no items', () => {
     const renderItem = item => <Text>{item.name}</Text>;
     const items = {'2024-01-06': [{name: 'Saturday item'}]};
     const {getByText} = render(
-      <ReservationList items={items} renderItem={renderItem} selectedDay={new XDate('2024-01-05')} topDay={new XDate('2024-01-05')}/>
+      <ReservationList
+        items={items}
+        renderItem={renderItem}
+        selectedDay={new XDate('2024-01-05')}
+        topDay={new XDate('2024-01-05')}
+      />
     );
     expect(getByText('Saturday item')).toBeTruthy();
   });
