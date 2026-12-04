@@ -136,7 +136,6 @@ export function page(date: XDate, firstDayOfWeek = 0, showSixWeeks = false) {
   firstDayOfWeek = firstDayOfWeek || 0;
 
   const from = days[0].clone();
-  const daysBefore = from.getDay();
 
   if (from.getDay() !== fdow) {
     from.addDays(-(from.getDay() + 7 - fdow) % 7);
@@ -148,10 +147,12 @@ export function page(date: XDate, firstDayOfWeek = 0, showSixWeeks = false) {
     to.addDays((ldow + 7 - day) % 7);
   }
 
-  const daysForSixWeeks = (daysBefore + days.length) / 6 >= 6;
-
-  if (showSixWeeks && !daysForSixWeeks) {
-    to.addDays(7);
+  // Pad to exactly 6 weeks (42 days). The page is always whole weeks, so padding by the gap is exact.
+  if (showSixWeeks) {
+    const span = from.diffDays(to) + 1;
+    if (span < 42) {
+      to.addDays(42 - span);
+    }
   }
 
   if (isLTE(from, days[0])) {
