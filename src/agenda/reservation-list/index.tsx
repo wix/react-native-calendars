@@ -261,8 +261,9 @@ class ReservationList extends Component<ReservationListProps, State> {
   };
 
   render() {
-    const {items, selectedDay, theme, style} = this.props;
-    const noItems = !items || selectedDay && !items[toMarkingFormat(selectedDay)];
+    const {items, theme, style} = this.props;
+    // Only a missing items prop means "loading"; an empty selected day still shows upcoming items.
+    const noItems = !items;
     const noReservations = !this.state.reservations || this.state.reservations.length === 0;
     if (noItems || noReservations) {
       if (isFunction(this.props.renderEmptyData)) {
