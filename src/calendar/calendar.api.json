@@ -79,7 +79,7 @@
     {
       "name": "getWeekNumber",
       "type": "(date: string) => number | string",
-      "description": "Custom week number resolver (requires showWeekNumbers). Receives the last date (yyyy-MM-dd) of each week row. Defaults to the ISO week number"
+      "description": "Custom week number resolver (requires showWeekNumbers). Receives the last date (yyyy-MM-dd) of each week row. Defaults to the ISO week number. Runs on every render for every row, so keep it cheap and pure"
     },
     {
       "name": "hideExtraDays",

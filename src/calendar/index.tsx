@@ -61,6 +61,7 @@ export interface CalendarProps extends CalendarHeaderProps, DayProps {
   /**
    * Custom week number resolver, used when `showWeekNumbers` is on.
    * Receives the last date (yyyy-MM-dd) of each rendered week row. Defaults to the ISO week number.
+   * Runs on every render for every row, so keep it cheap and pure.
    */
   getWeekNumber?: (date: string) => number | string;
   /** Test ID */
