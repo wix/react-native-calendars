@@ -106,6 +106,20 @@ describe('Calendar', () => {
       expect(drv.getWeekNumbers()).toEqual(['14', '15', '16', '17', '18']);
     });
 
+    it('should render custom week numbers with `getWeekNumber` prop', () => {
+      const getWeekNumber = jest.fn(date => `W-${date}`);
+      const drv = new CalendarDriver(<Calendar {...props} showWeekNumbers getWeekNumber={getWeekNumber}/>);
+      // called with the last date of each week row
+      expect(drv.getWeekNumbers()).toEqual(['W-2020-04-04', 'W-2020-04-11', 'W-2020-04-18', 'W-2020-04-25', 'W-2020-05-02']);
+    });
+
+    it('should ignore `getWeekNumber` without `showWeekNumbers`', () => {
+      const getWeekNumber = jest.fn();
+      const drv = new CalendarDriver(<Calendar {...props} getWeekNumber={getWeekNumber}/>);
+      expect(drv.getWeekNumbers()).toEqual([]);
+      expect(getWeekNumber).not.toHaveBeenCalled();
+    });
+
     it('should gray out dates not in interval between `minDate` and `maxDate`', () => {
       const textDisabledColor = '#AAAAAA';
       const drv = new CalendarDriver(<Calendar {...props} minDate={'2020-04-10'} maxDate={'2020-04-11'} theme={{textDisabledColor}}/>);
