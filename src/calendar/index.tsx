@@ -58,6 +58,12 @@ export interface CalendarProps extends CalendarHeaderProps, DayProps {
   disabledByDefault?: boolean;
   /** Disable dates by days of the week (Sunday=0) */
   disabledByWeekDays?: number[];
+  /**
+   * Custom week number resolver, used when `showWeekNumbers` is on.
+   * Receives the last date (yyyy-MM-dd) of each rendered week row. Defaults to the ISO week number.
+   * Runs on every render for every row, so keep it cheap and pure.
+   */
+  getWeekNumber?: (date: string) => number | string;
   /** Test ID */
   testID?: string;
 }
@@ -88,6 +94,7 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     displayLoadingIndicator,
     customHeader,
     headerStyle,
+    getWeekNumber,
     accessibilityElementsHidden,
     importantForAccessibility,
     testID,
@@ -172,7 +179,7 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     }
   }, [onSwipeLeft, onSwipeRight]);
 
-  const renderWeekNumber = (weekNumber: number) => {
+  const renderWeekNumber = (weekNumber: number | string) => {
     return (
       <View style={style.current.dayContainer} key={`week-container-${weekNumber}`}>
         <BasicDay
@@ -220,7 +227,8 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     }, this);
 
     if (props.showWeekNumbers) {
-      week.unshift(renderWeekNumber(days[days.length - 1].getWeek()));
+      const lastDay = days[days.length - 1];
+      week.unshift(renderWeekNumber(getWeekNumber ? getWeekNumber(toMarkingFormat(lastDay)) : lastDay.getWeek()));
     }
 
     return (
