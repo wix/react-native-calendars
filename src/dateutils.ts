@@ -39,8 +39,9 @@ export function onSameDateRange({
   const firstDayDate = new XDate(firstDateInRange);
   const aDiff = aDate.getTime() - firstDayDate.getTime();
   const bDiff = bDate.getTime() - firstDayDate.getTime();
-  const aTotalDays = Math.ceil(aDiff / (1000 * 3600 * 24));
-  const bTotalDays = Math.ceil(bDiff / (1000 * 3600 * 24));
+  // rounded, because a day is 23 or 25 hours long when the clocks change
+  const aTotalDays = Math.round(aDiff / (1000 * 3600 * 24));
+  const bTotalDays = Math.round(bDiff / (1000 * 3600 * 24));
   const aWeek = Math.floor(aTotalDays / numberOfDays);
   const bWeek = Math.floor(bTotalDays / numberOfDays);
   return aWeek === bWeek;
