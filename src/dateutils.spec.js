@@ -1,5 +1,5 @@
 import XDate from 'xdate';
-import {sameMonth, sameWeek, isLTE, isGTE, month, page, generateDay, isPastDate} from './dateutils';
+import {sameMonth, sameWeek, onSameDateRange, isLTE, isGTE, month, page, generateDay, isPastDate} from './dateutils';
 
 describe('dateutils', function () {
   describe('sameMonth()', function () {
@@ -52,6 +52,27 @@ describe('dateutils', function () {
       expect(sameWeek(a, b, 1)).toBe(true);
 
       expect(sameWeek(a, b, 2)).toBe(false);
+    });
+  });
+
+  describe('onSameDateRange()', () => {
+    const isInThreeDayRange = (firstDateInRange, date) =>
+      onSameDateRange({firstDay: firstDateInRange, secondDay: date, numberOfDays: 3, firstDateInRange});
+
+    it('should only include the days of the range', () => {
+      expect(isInThreeDayRange('2026-06-10', '2026-06-09')).toBe(false);
+      expect(isInThreeDayRange('2026-06-10', '2026-06-10')).toBe(true);
+      expect(isInThreeDayRange('2026-06-10', '2026-06-12')).toBe(true);
+      expect(isInThreeDayRange('2026-06-10', '2026-06-13')).toBe(false);
+    });
+
+    // The explicit offsets give the local midnights of New York in any time zone the tests run in
+    it('should include the last day of the range when the clocks go back', () => {
+      expect(isInThreeDayRange('2026-11-01T00:00:00-04:00', '2026-11-03T00:00:00-05:00')).toBe(true);
+    });
+
+    it('should not include the day before the range when the clocks go forward', () => {
+      expect(isInThreeDayRange('2026-03-09T00:00:00-04:00', '2026-03-08T00:00:00-05:00')).toBe(false);
     });
   });
 
